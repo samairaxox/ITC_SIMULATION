@@ -1,150 +1,348 @@
 :root {
-    --primary-color: #1e40af; /* deep blue */
-    --primary-light: #3b82f6; 
-    --bg-color: #f0fdfa; /* light clean background */
-    --text-main: #1f2937;
-    --card-bg: #ffffff;
-    --border-color: #e5e7eb;
-    --error-bg: #fee2e2;
-    --error-text: #dc2626;
-    --highlight-row: #eff6ff;
+    --bg-color-1: #0f172a;
+    --bg-color-2: #1e1b4b;
+    --bg-color-3: #2e1065;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: rgba(0, 0, 0, 0.4);
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-action: #10b981;
 }
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
 
 body {
-    background-color: var(--bg-color);
-    color: var(--text-main);
+    background: linear-gradient(135deg, var(--bg-color-1), var(--bg-color-2), var(--bg-color-3));
+    color: var(--text-primary);
+    min-height: 100vh;
     display: flex;
     justify-content: center;
-    padding: 2rem 1rem;
+    align-items: center;
+    padding: 1.5rem;
+    overflow: hidden; 
 }
 
-.container {
+.app-container {
     width: 100%;
-    max-width: 800px;
+    max-width: 1400px;
+    height: 94vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
 header {
     text-align: center;
-    margin-bottom: 2rem;
 }
 
 h1 {
-    color: var(--primary-color);
+    font-size: 2.2rem;
     font-weight: 700;
+    background: linear-gradient(to right, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-.card {
-    background-color: var(--card-bg);
-    border-radius: 8px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-    border: 1px solid var(--border-color);
+header p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-top: -5px;
 }
 
-.form-group {
-    margin-bottom: 1rem;
+.layout {
+    display: flex;
+    gap: 1.5rem;
+    flex: 1;
+    min-height: 0; 
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px var(--glass-shadow);
+    padding: 1.2rem;
+}
+
+/* Sidebar */
+.control-panel {
+    flex: 0 0 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+}
+
+.control-panel::-webkit-scrollbar { width: 6px; }
+.control-panel::-webkit-scrollbar-track { background: transparent; }
+.control-panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+
+.control-panel h2 {
+    font-size: 1.2rem;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 0.4rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
 }
 
 label {
-    display: block;
+    font-size: 0.9rem;
     font-weight: 600;
-    margin-bottom: 0.5rem;
-    color: var(--text-main);
+    color: var(--text-secondary);
 }
 
 input {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    font-size: 1rem;
-    transition: border-color 0.2s;
-}
-
-input:focus {
-    outline: none;
-    border-color: var(--primary-light);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-}
-
-button {
-    background-color: var(--primary-color);
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
     color: white;
-    font-weight: 600;
-    border: none;
+    padding: 0.6rem;
     border-radius: 6px;
-    padding: 0.75rem 1.5rem;
     font-size: 1rem;
-    cursor: pointer;
-    width: 100%;
-    transition: background-color 0.2s;
+    outline: none;
+    transition: border 0.3s;
+}
+
+input:focus { border-color: var(--accent); }
+
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
     margin-top: 0.5rem;
 }
 
-button:hover {
-    background-color: var(--primary-light);
-}
-
-.error {
-    background-color: var(--error-bg);
-    color: var(--error-text);
-    padding: 0.75rem;
+.btn {
+    border: none;
+    padding: 0.7rem;
     border-radius: 6px;
-    margin-bottom: 1rem;
-    border: 1px solid #fca5a5;
-    text-align: center;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: white;
 }
 
-.hidden {
-    display: none !important;
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-primary { background: var(--accent); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-action { background: var(--accent-action); }
+.btn-auto { background: #8b5cf6; }
+.btn-secondary { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+
+/* Step Info */
+.info-panel {
+    background: rgba(0,0,0,0.2);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
 }
 
-h2 {
-    color: var(--primary-color);
-    font-size: 1.25rem;
-    margin-bottom: 1rem;
-    border-bottom: 2px solid var(--bg-color);
-    padding-bottom: 0.5rem;
+.highlight-box {
+    border-color: rgba(96, 165, 250, 0.4);
+    background: rgba(59, 130, 246, 0.1);
 }
 
-table {
+.info-panel h3 { font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+.progress-text { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; }
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+    color: var(--text-secondary);
+}
+
+.detail-row strong { color: white; }
+
+/* Visualization Area */
+.vis-area {
+    flex: 1;
+    position: relative;
+    overflow: visible; /* REQUIRED to not clip outer elements */
+    display: flex;
+}
+
+#svg-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible; 
+}
+
+.steps-container {
+    display: flex;
+    gap: 80px; /* Space for Slanted SVGs */
+    padding: 60px 40px; /* Large padding so labels don't get clipped into borders */
+    overflow-x: auto;
+    overflow-y: visible; /* REQUIRED to not clip labels extending outside column */
     width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 1rem;
+    align-items: center; 
+    justify-content: flex-start;
+    z-index: 2;
 }
 
-th, td {
-    padding: 0.75rem;
-    text-align: left;
-    border-bottom: 1px solid var(--border-color);
+.steps-container::-webkit-scrollbar { height: 12px; }
+.steps-container::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 6px; }
+.steps-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 6px; }
+
+/* Physical Column Wrapper */
+.step-col-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px; 
+    animation: fadeInSlideUp 0.5s ease forwards;
+    flex-shrink: 0;
 }
 
-th {
-    background-color: var(--bg-color);
-    color: var(--primary-color);
+@keyframes fadeInSlideUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-tbody tr:hover {
-    background-color: var(--highlight-row);
+.col-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: white;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 2px 10px;
+    border-radius: 12px;
 }
 
-.result-box p {
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
+/* Master Column Bounds */
+.master-bounds {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-align: center;
+    white-space: nowrap;
 }
 
-.encoded {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px dashed var(--border-color);
-    color: var(--primary-color);
-    font-size: 1.25rem !important;
+.step-col {
+    width: 90px;
+    height: 420px; /* Responsive & Increased Vertical height */
+    position: relative;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    background: rgba(0,0,0,0.4);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    /* No overflow: hidden; so boundaries can stick outside cleanly */
 }
+
+/* Segment Styling using Native Absolute Percentages */
+.segment {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    transition: all 0.5s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.5);
+    transform-origin: center;
+    cursor: pointer;
+}
+
+/* Precise Edge Value Labels */
+.seg-upper, .seg-lower {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    background: rgba(0, 0, 0, 0.9);
+    border-radius: 4px;
+    padding: 2px 5px;
+    white-space: nowrap;
+    line-height: 1;
+    z-index: 15;
+    color: white;
+    font-weight: 600;
+}
+
+.seg-upper {
+    top: -8px; /* Slightly above */
+}
+
+.seg-lower {
+    bottom: -8px; /* Slightly below */
+}
+
+.seg-name {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    z-index: 5;
+    color: white;
+}
+
+/* Hide labels gracefully if segment is fundamentally too tight */
+.segment.tiny-seg .seg-upper,
+.segment.tiny-seg .seg-lower { 
+    display: none; 
+}
+.segment.tiny-seg .seg-name { 
+    font-size: 11px; 
+}
+
+/* Interaction States */
+.segment.dimmed {
+    filter: brightness(0.4) saturate(0.3);
+}
+
+.segment.highlight {
+    outline: 3px solid #60a5fa;
+    outline-offset: -1px;
+    z-index: 20; /* High z-index explicitly overlaying SVG bounds */
+    box-shadow: inset 0 0 20px rgba(96, 165, 250, 0.6), 0 0 15px rgba(96, 165, 250, 0.8);
+}
+
+.segment.highlight::after {
+    content: 'Selected Interval';
+    position: absolute;
+    top: 50%; left: 110%; /* Place horizontally beside bar */
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: white;
+    background: #60a5fa;
+    padding: 3px 8px;
+    border-radius: 4px;
+    opacity: 1;
+    pointer-events: none;
+    white-space: nowrap;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* SVG Path Animation */
+.svg-polygon {
+    fill: rgba(255, 255, 255, 0.05); 
+    stroke: none;
+    opacity: 0;
+    transition: opacity 1s;
+    animation: fadeInPoly 0.6s forwards ease-in-out;
+}
+
+@keyframes fadeInPoly {
+    to { opacity: 1; }
+}
+
+.hidden { display: none !important; }

@@ -3,79 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arithmetic Coding Simulator</title>
+    <title>Arithmetic Encoding Interactive Visualizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
+    <div class="app-container">
         <header>
-            <h1>Arithmetic Coding Simulator</h1>
+            <h1>Arithmetic Encoding Visualizer</h1>
+            <p>Interactive textbook interval mapping</p>
         </header>
-        
-        <main>
-            <section class="card input-section">
-                <div class="form-group">
-                    <label for="symbols">Symbols (comma separated):</label>
-                    <input type="text" id="symbols" placeholder="e.g. A,B,C">
-                </div>
-                <div class="form-group">
-                    <label for="probabilities">Probabilities (comma separated):</label>
-                    <input type="text" id="probabilities" placeholder="e.g. 0.5,0.3,0.2">
-                </div>
-                <div class="form-group">
-                    <label for="message">Message:</label>
-                    <input type="text" id="message" placeholder="e.g. ABAC">
-                </div>
-                <!-- Error messages -->
-                <div id="error-message" class="error hidden"></div>
+
+        <div class="layout">
+            <!-- Sidebar Controls -->
+            <aside class="control-panel glass-panel">
+                <h2>Configuration</h2>
                 
-                <button id="encode-btn">Encode</button>
-            </section>
-            
-            <section id="output-section" class="output-section hidden">
-                <div class="card">
-                    <h2>Symbol Ranges</h2>
-                    <table id="ranges-table">
-                        <thead>
-                            <tr>
-                                <th>Symbol</th>
-                                <th>Low</th>
-                                <th>High</th>
-                            </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
+                <div class="input-group">
+                    <label>Symbols</label>
+                    <input type="text" id="in-syms" value="a,b,c">
+                </div>
+                <div class="input-group">
+                    <label>Probabilities</label>
+                    <input type="text" id="in-probs" value="0.5,0.3,0.2">
+                </div>
+                <div class="input-group">
+                    <label>Message</label>
+                    <input type="text" id="in-msg" value="abc">
                 </div>
 
-                <div class="card">
-                    <h2>Encoding Steps</h2>
-                    <table id="steps-table">
-                        <thead>
-                            <tr>
-                                <th>Step</th>
-                                <th>Symbol</th>
-                                <th>Low</th>
-                                <th>High</th>
-                                <th>Range</th>
-                            </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
+                <div class="btn-group">
+                    <button id="btn-start" class="btn btn-primary">Start</button>
+                    <button id="btn-next" class="btn btn-action" disabled>Next Step</button>
+                    <button id="btn-auto" class="btn btn-auto" disabled>Auto Play</button>
+                    <button id="btn-reset" class="btn btn-secondary">Reset</button>
                 </div>
 
-                <div class="card final-result">
-                    <h2>Final Result</h2>
-                    <div class="result-box">
-                        <p><strong>Final Low:</strong> <span id="final-low"></span></p>
-                        <p><strong>Final High:</strong> <span id="final-high"></span></p>
-                        <p class="encoded"><strong>Encoded Value:</strong> <span id="encoded-value"></span></p>
+                <div class="info-panel" id="info-panel">
+                    <h3>Progress</h3>
+                    <div class="progress-text" id="progress-text">Ready to start.</div>
+                    
+                    <div id="step-details" class="step-details hidden">
+                        <h4>Current Interval Details:</h4>
+                        <div class="detail-row"><span>Step:</span> <strong id="det-step"></strong></div>
+                        <div class="detail-row"><span>Target Symbol:</span> <strong id="det-sym"></strong></div>
                     </div>
                 </div>
-            </section>
-        </main>
+
+                <!-- Final Result Panel -->
+                <div id="final-result-panel" class="info-panel hidden highlight-box" style="margin-top: 10px;">
+                    <h3 style="color: #60a5fa;">Simulation Complete</h3>
+                    <div class="detail-row" style="flex-direction: column; gap:4px; margin-bottom: 10px;">
+                        <span>Final Interval:</span> 
+                        <strong style="font-size: 1rem;">[<span id="fin-low"></span>, <span id="fin-high"></span>]</strong>
+                    </div>
+                    <div class="detail-row" style="flex-direction: column; gap:4px;">
+                        <span>Encoded Value (Midpoint):</span> 
+                        <strong style="font-size: 1.2rem; color: #10b981;" id="fin-val"></strong>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Visualization Area -->
+            <main class="vis-area glass-panel" id="vis-area">
+                <svg id="svg-layer" preserveAspectRatio="none"></svg>
+                <div class="steps-container" id="steps-container">
+                    <!-- Columns will be injected here -->
+                </div>
+            </main>
+        </div>
     </div>
-    
-    <!-- Link script at bottom -->
     <script src="script.js"></script>
 </body>
 </html>
