@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arithmetic Coding Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Arithmetic Coding Simulator</h1>
+        </header>
+        
+        <main>
+            <section class="card input-section">
+                <div class="form-group">
+                    <label for="symbols">Symbols (comma separated):</label>
+                    <input type="text" id="symbols" placeholder="e.g. A,B,C">
+                </div>
+                <div class="form-group">
+                    <label for="probabilities">Probabilities (comma separated):</label>
+                    <input type="text" id="probabilities" placeholder="e.g. 0.5,0.3,0.2">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <input type="text" id="message" placeholder="e.g. ABAC">
+                </div>
+                <!-- Error messages -->
+                <div id="error-message" class="error hidden"></div>
+                
+                <button id="encode-btn">Encode</button>
+            </section>
+            
+            <section id="output-section" class="output-section hidden">
+                <div class="card">
+                    <h2>Symbol Ranges</h2>
+                    <table id="ranges-table">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Low</th>
+                                <th>High</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h2>Encoding Steps</h2>
+                    <table id="steps-table">
+                        <thead>
+                            <tr>
+                                <th>Step</th>
+                                <th>Symbol</th>
+                                <th>Low</th>
+                                <th>High</th>
+                                <th>Range</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div class="card final-result">
+                    <h2>Final Result</h2>
+                    <div class="result-box">
+                        <p><strong>Final Low:</strong> <span id="final-low"></span></p>
+                        <p><strong>Final High:</strong> <span id="final-high"></span></p>
+                        <p class="encoded"><strong>Encoded Value:</strong> <span id="encoded-value"></span></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Link script at bottom -->
+    <script src="script.js"></script>
+</body>
+</html>
