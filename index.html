@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arithmetic Encoding Interactive Visualizer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
 
         <div class="layout">
             <!-- Sidebar Controls -->
-            <aside class="control-panel glass-panel">
+            <aside class="control-panel panel">
                 <h2>Configuration</h2>
                 
                 <div class="input-group">
@@ -52,21 +52,26 @@
 
                 <!-- Final Result Panel -->
                 <div id="final-result-panel" class="info-panel hidden highlight-box" style="margin-top: 10px;">
-                    <h3 style="color: #60a5fa;">Simulation Complete</h3>
+                    <h3>Simulation Complete</h3>
                     <div class="detail-row" style="flex-direction: column; gap:4px; margin-bottom: 10px;">
                         <span>Final Interval:</span> 
                         <strong style="font-size: 1rem;">[<span id="fin-low"></span>, <span id="fin-high"></span>]</strong>
                     </div>
                     <div class="detail-row" style="flex-direction: column; gap:4px;">
                         <span>Encoded Value (Midpoint):</span> 
-                        <strong style="font-size: 1.2rem; color: #10b981;" id="fin-val"></strong>
+                        <strong style="font-size: 1.2rem;" id="fin-val"></strong>
                     </div>
                 </div>
             </aside>
 
             <!-- Main Visualization Area -->
-            <main class="vis-area glass-panel" id="vis-area">
-                <svg id="svg-layer" preserveAspectRatio="none"></svg>
+            <main class="vis-area panel" id="vis-area">
+                <svg id="svg-layer" preserveAspectRatio="none">
+                    <filter id="chalk">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" result="noise" />
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+                    </filter>
+                </svg>
                 <div class="steps-container" id="steps-container">
                     <!-- Columns will be injected here -->
                 </div>

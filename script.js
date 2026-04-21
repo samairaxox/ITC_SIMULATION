@@ -27,19 +27,19 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentStepIndex = 0;
     let autoPlayInterval = null;
 
-    // Redrawing lines on scroll & resize
-    window.addEventListener('resize', drawSVGConnections);
-    stepsContainer.addEventListener('scroll', drawSVGConnections);
+    // Redrawing lines on resize
+    window.addEventListener('resize', () => {
+        updateLayout();
+        drawSVGConnections();
+    });
 
     function getColors() {
         return [
-            'linear-gradient(to top, #ef4444, #f87171)', // red
-            'linear-gradient(to top, #3b82f6, #60a5fa)', // blue
-            'linear-gradient(to top, #10b981, #34d399)', // green
-            'linear-gradient(to top, #f59e0b, #fbbf24)', // yellow
-            'linear-gradient(to top, #8b5cf6, #a78bfa)', // purple
-            'linear-gradient(to top, #ec4899, #f472b6)', // pink
-            'linear-gradient(to top, #14b8a6, #2dd4bf)'  // teal
+            'rgba(147, 197, 253, 0.4)', // chalkboard blue
+            'rgba(134, 239, 172, 0.4)', // chalkboard green
+            'rgba(252, 165, 165, 0.4)', // chalkboard red
+            'rgba(253, 224, 71, 0.4)',  // chalkboard yellow
+            'rgba(216, 180, 254, 0.4)'  // chalkboard purple
         ];
     }
 
@@ -128,8 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentStepIndex++;
         renderNextColumn();
         
-        // Smooth scroll right
-        stepsContainer.scrollTo({ left: stepsContainer.scrollWidth, behavior: 'smooth' });
+        // Removed smooth scroll right since we removed horizontal scroll
 
         if(currentStepIndex >= stepsData.length - 1) {
             handleComplete();
@@ -264,6 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Compute SVG alignments dynamically after structural reflows
         requestAnimationFrame(() => {
+            updateLayout();
             setTimeout(() => {
                 drawSVGConnections();
             }, 60);
@@ -274,6 +274,61 @@ document.addEventListener('DOMContentLoaded', () => {
         stepDetails.classList.remove('hidden');
         document.getElementById('det-step').textContent = data.label;
         document.getElementById('det-sym').textContent = stepIdx > 0 ? message[stepIdx-1] : "Initializing...";
+    }
+
+    function updateLayout() {
+        let numSteps = stepsData.length;
+        if(numSteps === 0) return;
+        
+        let visRect = visArea.getBoundingClientRect();
+        let paddingX = 40; 
+        let availWidth = visRect.width - paddingX;
+        
+        // Ideal proportions prioritizing slim columns and wide gaps for triangles
+        let gap = 55;
+        let colWidth = 95;
+        
+        let totalNeeded = (colWidth * numSteps) + (gap * Math.max(0, numSteps - 1));
+        
+        if (totalNeeded > availWidth && availWidth > 0) {
+            let shrinkRatio = availWidth / totalNeeded;
+            colWidth *= shrinkRatio;
+            gap *= shrinkRatio;
+        }
+        
+        // Enforce hard maximums and minimums
+        colWidth = Math.max(45, Math.min(colWidth, 100));
+        gap = Math.max(15, Math.min(gap, 65));
+
+        stepsContainer.style.gap = `${gap}px`;
+
+        let colHeight = visRect.height * 0.75; 
+        colHeight = Math.max(colHeight, 400); // tall height constraint
+        
+        let isSmall = colWidth < 65;
+        let boundsFontSize = isSmall ? '10px' : '11px';
+        let nameFontSize = isSmall ? '13px' : '16px';
+        let labelFontSize = isSmall ? '0.8rem' : '0.95rem';
+
+        let wrappers = document.querySelectorAll('.step-col-wrapper');
+        let cols = document.querySelectorAll('.step-col');
+
+        wrappers.forEach(w => w.style.width = `${colWidth}px`);
+        cols.forEach(c => {
+            c.style.width = '100%';
+            c.style.height = `${colHeight}px`;
+        });
+
+        document.querySelectorAll('.master-bounds, .seg-upper, .seg-lower').forEach(el => {
+            el.style.fontSize = boundsFontSize;
+        });
+        document.querySelectorAll('.seg-name').forEach(el => {
+            el.style.fontSize = nameFontSize;
+        });
+        document.querySelectorAll('.col-label').forEach(el => {
+            el.style.fontSize = labelFontSize;
+            el.style.padding = isSmall ? '2px 5px' : '2px 10px';
+        });
     }
 
     function drawSVGConnections() {
@@ -299,24 +354,23 @@ document.addEventListener('DOMContentLoaded', () => {
             let p2yTop = r2.top - svgRect.top;
             let p2yBot = r2.bottom - svgRect.top;
 
-            let poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
-            poly.setAttribute('points', `${p1x},${p1yTop} ${p2x},${p2yTop} ${p2x},${p2yBot} ${p1x},${p1yBot}`);
-            poly.setAttribute('class', 'svg-polygon');
-
-            // Hard outline boundary
+            // Hand-drawn chalk lines
             let lineTop = document.createElementNS('http://www.w3.org/2000/svg', 'line');
             lineTop.setAttribute('x1', p1x); lineTop.setAttribute('y1', p1yTop);
             lineTop.setAttribute('x2', p2x); lineTop.setAttribute('y2', p2yTop);
-            lineTop.setAttribute('stroke', 'rgba(255,255,255,0.4)');
-            lineTop.setAttribute('stroke-width', '2');
-            lineTop.style.animation = "fadeInPoly 0.6s forwards ease-in-out";
+            lineTop.setAttribute('stroke', 'rgba(255, 255, 255, 0.7)');
+            lineTop.setAttribute('stroke-width', '2.5');
 
             let lineBot = document.createElementNS('http://www.w3.org/2000/svg', 'line');
             lineBot.setAttribute('x1', p1x); lineBot.setAttribute('y1', p1yBot);
             lineBot.setAttribute('x2', p2x); lineBot.setAttribute('y2', p2yBot);
-            lineBot.setAttribute('stroke', 'rgba(255,255,255,0.4)');
-            lineBot.setAttribute('stroke-width', '2');
-            lineBot.style.animation = "fadeInPoly 0.6s forwards ease-in-out";
+            lineBot.setAttribute('stroke', 'rgba(255, 255, 255, 0.7)');
+            lineBot.setAttribute('stroke-width', '2.5');
+
+            let poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            poly.setAttribute('points', `${p1x},${p1yTop} ${p2x},${p2yTop} ${p2x},${p2yBot} ${p1x},${p1yBot}`);
+            poly.setAttribute('fill', 'rgba(255, 255, 255, 0.05)');
+            poly.setAttribute('class', 'svg-polygon');
 
             svgLayer.appendChild(poly);
             svgLayer.appendChild(lineTop);
